@@ -1,6 +1,6 @@
 {
-  "units": "F",
-  "timeFormat": "12h",
+  "units": "C",
+  "timeFormat": "24h",
   "idleResetSeconds": 60,
   "nightMode": {
     "enabled": true,
@@ -19,22 +19,20 @@
   "slides": {
     "weather": true,
     "stocks": true,
-    "calendar": true,
+    "calendar": false,
     "world": true,
     "news": true,
-    "photos": true
+    "photos": false
   },
   "carousel": {
     "autoRotate": true,
-    "intervalSeconds": 15,
+    "intervalSeconds": 30,
     "manualPauseSeconds": 60,
     "schedule": [
-      { "slide": "weather", "seconds": 15 },
-      { "slide": "stocks", "seconds": 15 },
-      { "slide": "calendar", "seconds": 15 },
-      { "slide": "world", "seconds": 15 },
-      { "slide": "news", "seconds": 30 },
-      { "slide": "photos", "seconds": 30 }
+      { "slide": "weather", "seconds": 30 },
+      { "slide": "stocks", "seconds": 30 },
+      { "slide": "world", "seconds": 30 },
+      { "slide": "news", "seconds": 40 }
     ]
   },
   "calendar": {
@@ -62,49 +60,49 @@
     }
   },
   "world": {
-    "homeCurrency": "USD",
-    "currencies": ["EUR", "CNY", "JPY", "GBP", "SGD", "AUD"]
+    "homeCurrency": "TWD",
+    "currencies": ["USD", "JPY", "CNY", "KRW"]
   },
   "cities": [
     {
-      "id": "sunnyvale",
-      "name": "Sunnyvale",
-      "region": "CA",
-      "lat": 37.3688,
-      "lon": -122.0363,
-      "timezone": "America/Los_Angeles"
+      "id": "xindian",
+      "name": "新店",
+      "region": "新北市",
+      "lat": 24.9676,
+      "lon": 121.5413,
+      "timezone": "Asia/Taipei"
     },
     {
-      "id": "los-angeles",
-      "name": "Los Angeles",
-      "region": "CA",
-      "lat": 34.0522,
-      "lon": -118.2437,
-      "timezone": "America/Los_Angeles"
-    },
-    {
-      "id": "new-york",
-      "name": "New York",
-      "region": "NY",
-      "lat": 40.7128,
-      "lon": -74.006,
-      "timezone": "America/New_York"
+      "id": "tokyo",
+      "name": "Tokyo",
+      "region": "Japan",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "timezone": "Asia/Tokyo"
     },
     {
       "id": "shanghai",
       "name": "Shanghai",
-      "region": "CN",
+      "region": "China",
       "lat": 31.2304,
       "lon": 121.4737,
       "timezone": "Asia/Shanghai"
     },
     {
-      "id": "tokyo",
-      "name": "Tokyo",
-      "region": "JP",
-      "lat": 35.6762,
-      "lon": 139.6503,
-      "timezone": "Asia/Tokyo"
+      "id": "singapore",
+      "name": "Singapore",
+      "region": "Singapore",
+      "lat": 1.3521,
+      "lon": 103.8198,
+      "timezone": "Asia/Singapore"
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "region": "USA",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "timezone": "America/New_York"
     },
     {
       "id": "london",
@@ -113,47 +111,41 @@
       "lat": 51.5072,
       "lon": -0.1276,
       "timezone": "Europe/London"
-    },
-    {
-      "id": "singapore",
-      "name": "Singapore",
-      "region": "SG",
-      "lat": 1.3521,
-      "lon": 103.8198,
-      "timezone": "Asia/Singapore"
-    },
-    {
-      "id": "sydney",
-      "name": "Sydney",
-      "region": "AU",
-      "lat": -33.8688,
-      "lon": 151.2093,
-      "timezone": "Australia/Sydney"
     }
   ],
   "stocks": {
     "defaultRange": "1d",
     "symbols": [
-      { "symbol": "GOOG", "label": "GOOG", "name": "Alphabet", "format": "currency" },
-      { "symbol": "NVDA", "label": "NVDA", "name": "NVIDIA", "format": "currency" },
-      { "symbol": "AAPL", "label": "AAPL", "name": "Apple", "format": "currency" },
-      { "symbol": "MSFT", "label": "MSFT", "name": "Microsoft", "format": "currency" },
-      { "symbol": "AMZN", "label": "AMZN", "name": "Amazon", "format": "currency" },
-      { "symbol": "META", "label": "META", "name": "Meta", "format": "currency" },
-      { "symbol": "TSLA", "label": "TSLA", "name": "Tesla", "format": "currency" },
-      { "symbol": "TSM", "label": "TSM", "name": "TSMC", "format": "currency" },
-      { "symbol": "AMD", "label": "AMD", "name": "AMD", "format": "currency" },
-      { "symbol": "NFLX", "label": "NFLX", "name": "Netflix", "format": "currency" },
-      { "symbol": "ANT", "label": "ANT", "name": "Anthropic", "format": "currency" },
-      { "symbol": "SPCX", "label": "SPCX", "name": "SpaceX", "format": "currency" },
-      { "symbol": "^GSPC", "label": "S&P 500", "name": "S&P 500 Index", "format": "points" },
-      { "symbol": "^IXIC", "label": "NASDAQ", "name": "NASDAQ Composite", "format": "points" },
-      { "symbol": "^DJI", "label": "Dow", "name": "Dow Jones", "format": "points" },
-      { "symbol": "^TNX", "label": "10Y Bond", "name": "US 10Y Treasury Yield", "format": "yield" },
-      { "symbol": "BTC-USD", "label": "BTC", "name": "Bitcoin", "format": "currency" },
-      { "symbol": "GC=F", "label": "Gold", "name": "Gold Futures", "format": "currency" },
-      { "symbol": "SI=F", "label": "Silver", "name": "Silver Futures", "format": "currency" },
-      { "symbol": "CL=F", "label": "Oil", "name": "WTI Crude Oil", "format": "currency" }
+      {
+        "symbol": "^TWII",
+        "label": "台灣加權",
+        "name": "Taiwan Weighted Index",
+        "format": "points"
+      },
+      {
+        "symbol": "2330.TW",
+        "label": "台積電",
+        "name": "TSMC",
+        "format": "currency"
+      },
+      {
+        "symbol": "^GSPC",
+        "label": "S&P 500",
+        "name": "S&P 500 Index",
+        "format": "points"
+      },
+      {
+        "symbol": "^IXIC",
+        "label": "NASDAQ",
+        "name": "NASDAQ Composite",
+        "format": "points"
+      },
+      {
+        "symbol": "^DJI",
+        "label": "道瓊",
+        "name": "Dow Jones Industrial Average",
+        "format": "points"
+      }
     ]
   }
 }

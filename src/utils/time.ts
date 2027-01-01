@@ -170,18 +170,16 @@ export function getCityClock(
     minutesSinceMidnight: hour24 * 60 + minute + second / 60,
 
     longDate:
-      WEEKDAYS_LONG[weekday] +
-      '，' +
-      MONTHS_LONG[month] +
-      String(day) +
-      '日',
-
-    shortDate:
-      WEEKDAYS_SHORT[weekday] +
-      ' ' +
       MONTHS_SHORT[month] +
       String(day) +
-      '日',
+      '日 ' +
+      WEEKDAYS_LONG[weekday],
+
+    shortDate:
+      MONTHS_SHORT[month] +
+      String(day) +
+      '日 ' +
+      WEEKDAYS_SHORT[weekday],
 
     daySerial: daySerial,
   };

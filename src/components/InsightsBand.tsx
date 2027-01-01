@@ -56,8 +56,6 @@ export function InsightsBand(props: InsightsBandProps) {
   var dewVal = typeof weather.dewPointC === 'number' ? weather.dewPointC : null;
   var dewDesc = dewVal !== null ? describeDewPoint(dewVal) : null;
 
-  // Today's rain total / sunshine hours sit in the Air & Conditions bottom row;
-  // low-visibility notes sit in its header, and the forecast card gets the week outlook.
   var todayStat = formatDailySummary(
     weather.precipSumMm,
     weather.sunshineSeconds,
@@ -67,10 +65,10 @@ export function InsightsBand(props: InsightsBandProps) {
   var weekOutlook = formatWeekOutlook(daily, props.units);
 
   return (
-    <section class="insights-band" aria-label="5-day forecast and air conditions">
+    <section class="insights-band" aria-label="五日天氣預報與空氣品質">
       <div class="insights-card insights-forecast">
         <div class="insights-header">
-          <span class="insights-title">5-Day Forecast</span>
+          <span class="insights-title">五日天氣預報</span>
           {weekOutlook ? <span class="insights-sub">{weekOutlook}</span> : null}
         </div>
 
@@ -137,7 +135,7 @@ export function InsightsBand(props: InsightsBandProps) {
 
       <div class="insights-card insights-atmosphere">
         <div class="insights-header">
-          <span class="insights-title">Air &amp; Conditions</span>
+          <span class="insights-title">空氣品質與環境</span>
           {conditionsSummary ? (
             <span class="insights-sub">{conditionsSummary}</span>
           ) : null}
@@ -145,7 +143,7 @@ export function InsightsBand(props: InsightsBandProps) {
 
         <div class="atmos-metrics">
           <div class="atmos-metric-box">
-            <div class="atmos-metric-label">Air Quality</div>
+            <div class="atmos-metric-label">空氣品質</div>
             {aqiVal !== null && aqiDesc ? (
               <div class="atmos-metric-value-row">
                 <span
@@ -157,7 +155,7 @@ export function InsightsBand(props: InsightsBandProps) {
               </div>
             ) : (
               <div class="atmos-metric-value-row">
-                <span class="atmos-metric-tag">Unavailable</span>
+                <span class="atmos-metric-tag">暫無資料</span>
               </div>
             )}
           </div>
@@ -190,7 +188,7 @@ export function InsightsBand(props: InsightsBandProps) {
           <div class="daylight-row">
             <div class="daylight-item">
               <span class="daylight-item-label">
-                {showUV ? 'UV Index' : 'Dew Point'}
+                {showUV ? '紫外線指數' : '露點'}
               </span>
               {showUV ? (
                 uvVal !== null && uvDesc ? (
@@ -219,7 +217,7 @@ export function InsightsBand(props: InsightsBandProps) {
               )}
             </div>
             <div class="daylight-item">
-              <span class="daylight-item-label">Wind</span>
+              <span class="daylight-item-label">風速</span>
               <span class="daylight-item-value">
                 {formatWind(weather.windKmh, props.units)}
               </span>
@@ -229,7 +227,7 @@ export function InsightsBand(props: InsightsBandProps) {
                 todayStat ? 'daylight-item' : 'daylight-item daylight-item-right'
               }
             >
-              <span class="daylight-item-label">Humidity</span>
+              <span class="daylight-item-label">濕度</span>
               <span class="daylight-item-value">
                 {String(weather.humidity) + '%'}
               </span>
